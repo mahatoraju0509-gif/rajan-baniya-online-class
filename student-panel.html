@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Panel - राजन बानिया सर</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        .code-hidden{background:rgba(212,168,83,0.08);padding:12px;border-radius:12px;border:1px dashed rgba(212,168,83,0.15);margin:10px 0;color:#6B6B85;font-size:.85rem}
+        .code-hidden i{color:#D4A853;margin-right:8px}
+        .code-hidden .hidden-text{background:rgba(255,255,255,0.05);padding:4px 14px;border-radius:4px;font-family:'Courier New',monospace;color:#A0A0B8;letter-spacing:3px}
+        .session-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.92);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;z-index:99999}
+        .session-overlay.show{display:flex}
+        .session-box{background:#232342;padding:40px;border-radius:20px;max-width:400px;width:90%;border:1px solid rgba(212,168,83,0.2);text-align:center}
+        .session-box i{font-size:4rem;color:#D4A853;margin-bottom:15px}
+        .session-box h2{font-size:1.5rem;margin-bottom:8px;color:#fff}
+        .session-box p{color:#A0A0B8;font-size:.9rem;margin-bottom:20px}
+        .session-box .btn-session{padding:12px 30px;background:linear-gradient(135deg,#D4A853,#B8943F);border:none;border-radius:10px;color:#fff;font-weight:700;font-size:1rem;cursor:pointer;transition:all .3s ease}
+        .session-box .btn-session:hover{transform:scale(1.05);box-shadow:0 0 30px rgba(212,168,83,0.3)}
+        .premium-loader{border-top:4px solid #D4A853;border-right:4px solid #B8943F}
+        .premium-loader::before{border-bottom:4px solid #D4A853;border-left:4px solid #D4A853}
+        .loader-text{background:linear-gradient(135deg,#D4A853,#B8943F);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .gradient-text{background:linear-gradient(135deg,#D4A853,#B8943F,#D4A853);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .btn-primary{background:linear-gradient(135deg,#D4A853,#B8943F)}
+        .btn-primary:hover{box-shadow:0 0 30px rgba(212,168,83,0.3)}
+        .btn-outline{color:#D4A853;border:2px solid #D4A853}
+        .btn-outline:hover{background:#D4A853;color:#fff}
+        .btn-premium{background:linear-gradient(135deg,#D4A853,#B8943F)}
+        .btn-premium:hover{box-shadow:0 0 30px rgba(212,168,83,0.3)}
+        .btn-premium-full{background:linear-gradient(135deg,#D4A853,#B8943F)}
+        .btn-premium-full:hover{box-shadow:0 0 30px rgba(212,168,83,0.3)}
+        .code-display{color:#D4A853;border:2px dashed rgba(212,168,83,0.3)}
+        .section-title i{color:#D4A853}
+        .logo-text .highlight{color:#D4A853}
+        .logo-icon{color:#D4A853}
+        .btn-admin{color:#D4A853;border:1px solid rgba(212,168,83,0.2)}
+        .btn-admin:hover{background:rgba(212,168,83,0.1)}
+        .hero-badge{color:#D4A853;border:1px solid rgba(212,168,83,0.2)}
+        .class-link{color:#D4A853}
+        .class-link:hover{color:#fff}
+        .btn-regenerate{color:#D4A853;border:1px solid rgba(212,168,83,0.2)}
+        .btn-regenerate:hover{background:rgba(212,168,83,0.1)}
+        .btn-update{background:#D4A853}
+        .btn-random{background:#D4A853}
+        .code-display-large span{color:#D4A853}
+        .code-box span{color:#D4A853}
+        .stat-icon{color:#D4A853}
+        .admin-card h3 i{color:#D4A853}
+    </style>
+</head>
+<body>
+    <div class="session-overlay" id="sessionOverlay">
+        <div class="session-box">
+            <i class="fas fa-lock"></i>
+            <h2>🔐 Session Expired</h2>
+            <p>Please enter the access code again.</p>
+            <button class="btn-session" onclick="showAccessModal()"><i class="fas fa-key"></i> Enter Code</button>
+        </div>
+    </div>
+    <div id="loading-screen"><div class="loader-container"><div class="premium-loader"></div><h2 class="loader-text">राजन बानिया सर Online Class</h2><p class="loader-subtext">Loading...</p></div></div>
+    <div id="main-app" style="display:none;">
+        <nav class="navbar"><div class="nav-container"><div class="nav-logo"><i class="fas fa-graduation-cap logo-icon"></i><span class="logo-text">राजन <span class="highlight">बानिया</span></span></div><ul class="nav-menu"><li class="nav-item"><a href="#" class="nav-link active" data-page="home"><i class="fas fa-home"></i> Home</a></li><li class="nav-item"><a href="#" class="nav-link" data-page="notice"><i class="fas fa-bullhorn"></i> Notice</a></li><li class="nav-item"><a href="#" class="nav-link" data-page="class"><i class="fas fa-video"></i> Class</a></li><li class="nav-item"><a href="#" class="nav-link" data-page="syllabus"><i class="fas fa-book"></i> Syllabus</a></li><li class="nav-item"><a href="#" class="nav-link" data-page="gallery"><i class="fas fa-images"></i> Gallery</a></li><li class="nav-item"><a href="#" class="nav-link" data-page="about"><i class="fas fa-info-circle"></i> About</a></li></ul><div class="nav-right"><div class="access-code-status"><i class="fas fa-lock"></i><span id="access-status">🔒 Locked</span></div><button class="btn-premium" onclick="showAccessModal()"><i class="fas fa-key"></i> Access</button><a href="index.html" style="background:rgba(212,168,83,0.15);color:#D4A853;border:1px solid rgba(212,168,83,0.2);padding:8px 18px;border-radius:50px;font-weight:600;font-size:.85rem;cursor:pointer;transition:all .3s ease;text-decoration:none;display:inline-flex;align-items:center;gap:8px;"><i class="fas fa-arrow-left"></i> Back</a></div><div class="hamburger"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div></div></nav>
+        <section id="hero" class="hero-section"><div class="hero-content"><div class="hero-left"><span class="hero-badge">🌟 Premium Online Class</span><h1 class="hero-title">Welcome to <span class="gradient-text">राजन बानिया सर</span> Online Class</h1><p class="hero-desc">Learn from the best with interactive online classes.</p><div class="hero-buttons"><button class="btn-primary" onclick="showAccessModal()"><i class="fas fa-rocket"></i> Get Access</button><button class="btn-secondary" onclick="scrollToSection('about-teacher')"><i class="fas fa-user-tie"></i> About Teacher</button></div><div class="hero-stats"><div class="stat-item"><span class="stat-number">500+</span><span class="stat-label">Students</span></div><div class="stat-item"><span class="stat-number">100%</span><span class="stat-label">Satisfaction</span></div><div class="stat-item"><span class="stat-number">24/7</span><span class="stat-label">Support</span></div></div></div><div class="hero-right"><div class="hero-card"><div class="card-content"><i class="fas fa-chalkboard-teacher card-icon"></i><h3>🔐 Student Access</h3><div class="code-hidden"><i class="fas fa-lock"></i><span class="hidden-text">••••••••</span><small style="display:block;margin-top:4px;font-size:.7rem;color:#6B6B85;"><i class="fas fa-user-shield"></i> Code सरले दिनुहुनेछ</small></div><p>Enter access code to unlock all features</p><button class="btn-outline" onclick="showAccessModal()"><i class="fas fa-unlock"></i> Enter Code</button></div></div></div></div></section>
+        <section id="about-teacher" class="section about-section"><h2 class="section-title"><i class="fas fa-chalkboard-teacher"></i> 👨‍🏫 About Teacher</h2><div class="about-container" id="about-container"></div></section>
+        <section id="about-developer" class="section developer-section"><h2 class="section-title"><i class="fas fa-code"></i> 👨‍💻 About Developer</h2><div class="developer-container" id="developer-container"></div></section>
+        <section id="notice-board" class="section notice-section"><h2 class="section-title"><i class="fas fa-bullhorn"></i> 📢 Notice Board</h2><div class="notice-container" id="notice-container"></div></section>
+        <section id="features" class="section features-section"><h2 class="section-title"><i class="fas fa-star"></i> ⭐ Premium Features</h2><div class="features-grid"><div class="feature-card locked-content" style="display:none;"><div class="feature-icon"><i class="fas fa-video"></i></div><h3>🎥 Live Class</h3><p>Join Zoom classes</p><div class="feature-lock"><i class="fas fa-lock"></i> 🔒 Locked</div></div><div class="feature-card locked-content" style="display:none;"><div class="feature-icon"><i class="fab fa-youtube"></i></div><h3>📺 Recordings</h3><p>Watch recorded sessions</p><div class="feature-lock"><i class="fas fa-lock"></i> 🔒 Locked</div></div><div class="feature-card locked-content" style="display:none;"><div class="feature-icon"><i class="fas fa-images"></i></div><h3>🖼️ Gallery</h3><p>Class photos</p><div class="feature-lock"><i class="fas fa-lock"></i> 🔒 Locked</div></div><div class="feature-card locked-content" style="display:none;"><div class="feature-icon"><i class="fas fa-file-pdf"></i></div><h3>📄 PDF Notes</h3><p>Download materials</p><div class="feature-lock"><i class="fas fa-lock"></i> 🔒 Locked</div></div><div class="feature-card locked-content" style="display:none;"><div class="feature-icon"><i class="fas fa-bullhorn"></i></div><h3>📢 Notice Board</h3><p>Announcements</p><div class="feature-lock"><i class="fas fa-lock"></i> 🔒 Locked</div></div><div class="feature-card locked-content" style="display:none;"><div class="feature-icon"><i class="fas fa-book"></i></div><h3>📚 Syllabus</h3><p>Course structure</p><div class="feature-lock"><i class="fas fa-lock"></i> 🔒 Locked</div></div></div></section>
+        <section id="class-section" class="section class-section"><h2 class="section-title"><i class="fas fa-video"></i> 🎥 Live Classes</h2><div class="class-container" id="class-container"><div class="locked-message"><i class="fas fa-lock"></i><h3>🔒 Access Required</h3><p>Enter code to join</p><button class="btn-primary" onclick="showAccessModal()">Unlock Now</button></div></div></section>
+        <section id="syllabus-section" class="section syllabus-section"><h2 class="section-title"><i class="fas fa-book"></i> 📚 Syllabus</h2><div class="syllabus-container" id="syllabus-container"><div class="locked-message"><i class="fas fa-lock"></i><h3>🔒 Access Required</h3><p>Enter code to view</p><button class="btn-primary" onclick="showAccessModal()">Unlock Now</button></div></div></section>
+        <section id="gallery-section" class="section gallery-section"><h2 class="section-title"><i class="fas fa-images"></i> 🖼️ Gallery</h2><div class="gallery-container" id="gallery-container"><div class="locked-message"><i class="fas fa-lock"></i><h3>🔒 Access Required</h3><p>Enter code to view</p><button class="btn-primary" onclick="showAccessModal()">Unlock Now</button></div></div></section>
+        <footer class="footer"><div class="footer-content"><div class="footer-left"><h3>राजन बानिया सर Online Class</h3><p>Learn, Grow, Succeed</p></div><div class="footer-center"><p><i class="fas fa-envelope"></i> rajan.baniya@onlineclass.com</p><p><i class="fas fa-phone"></i> +977-98XXXXXXXX</p></div><div class="footer-right"><div class="social-links"><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-tiktok"></i></a></div><p class="copyright"><i class="fas fa-code"></i> Developed by <strong>Raju Mahato</strong> | © 2026 राजन बानिया सर</p></div></div></footer>
+    </div>
+    <div id="access-modal" class="modal"><div class="modal-content premium-modal"><span class="close-btn" onclick="closeModal()">&times;</span><div class="modal-header"><i class="fas fa-key modal-icon"></i><h2>🔑 Student Access</h2><p>Enter code from teacher</p></div><div class="modal-body"><div class="input-group"><i class="fas fa-lock input-icon"></i><input type="password" id="access-code-input" placeholder="Enter code..." class="premium-input"></div><div class="code-hint"><p><i class="fas fa-info-circle"></i> Get code from your teacher</p></div><button class="btn-premium-full" onclick="validateAccess()"><i class="fas fa-unlock-alt"></i> Unlock All Features</button></div></div></div>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

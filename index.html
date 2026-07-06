@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>राजन बानिया सर Online Class</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        .home-container{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px;background:linear-gradient(135deg,#0F0F1A 0%,#1A1A2E 50%,#0F0F1A 100%)}
+        .home-card{background:#232342;border-radius:20px;padding:45px 35px;max-width:420px;width:100%;border:1px solid rgba(212,168,83,0.2);box-shadow:0 25px 50px -12px rgba(212,168,83,0.15);text-align:center}
+        .home-card .teacher-avatar{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#D4A853,#B8943F);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:2.8rem;color:#fff}
+        .home-card .teacher-name{font-size:1.6rem;font-weight:800;color:#fff}
+        .home-card .teacher-name .highlight{color:#D4A853}
+        .home-card .teacher-title{color:#D4A853;font-weight:500;font-size:.95rem}
+        .home-card .teacher-rating{color:#D4A853;font-size:1.1rem;margin:8px 0 18px}
+        .home-card .teacher-rating i{margin-right:3px}
+        .home-card .divider{height:1px;background:rgba(212,168,83,0.2);margin:18px 0}
+        .home-btn{width:100%;padding:14px;border:none;border-radius:10px;font-weight:700;font-size:1rem;cursor:pointer;transition:all .3s ease;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;margin-bottom:10px}
+        .home-btn:last-child{margin-bottom:0}
+        .home-btn-student{background:linear-gradient(135deg,#D4A853,#B8943F);color:#fff}
+        .home-btn-student:hover{transform:scale(1.02);box-shadow:0 0 30px rgba(212,168,83,0.3)}
+        .home-btn-admin{background:rgba(255,255,255,0.05);color:#fff;border:2px solid rgba(212,168,83,0.2)}
+        .home-btn-admin:hover{background:rgba(212,168,83,0.1);transform:scale(1.02)}
+        .home-subtext{color:#A0A0B8;font-size:.85rem;margin:6px 0 12px}
+        .home-subtext i{color:#D4A853;margin-right:5px}
+        .home-footer{margin-top:18px;color:#6B6B85;font-size:.85rem}
+        .home-footer strong{color:#D4A853}
+        .home-footer .heart{color:#D4A853}
+        .home-badge{display:inline-block;background:rgba(212,168,83,0.15);padding:3px 14px;border-radius:50px;font-size:.75rem;color:#D4A853;margin-bottom:12px;border:1px solid rgba(212,168,83,0.15)}
+        .home-code-hidden{background:rgba(212,168,83,0.08);padding:10px;border-radius:10px;border:1px dashed rgba(212,168,83,0.15);margin:8px 0;color:#6B6B85;font-size:.85rem}
+        .home-code-hidden i{color:#D4A853;margin-right:8px}
+        .home-code-hidden .hidden-text{background:rgba(255,255,255,0.05);padding:2px 12px;border-radius:4px;font-family:'Courier New',monospace;color:#A0A0B8;letter-spacing:2px}
+        @media(max-width:480px){.home-card{padding:30px 20px}.home-card .teacher-name{font-size:1.3rem}.home-btn{padding:12px;font-size:.9rem}}
+    </style>
+</head>
+<body>
+    <div class="home-container">
+        <div class="home-card">
+            <div class="teacher-avatar"><i class="fas fa-chalkboard-teacher"></i></div>
+            <div class="teacher-name">राजन <span class="highlight">बानिया</span></div>
+            <div class="teacher-title">📚 Online Class Expert</div>
+            <div class="teacher-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 4.9</div>
+            <div class="home-badge">🎯 Premium Learning Platform</div>
+            <button class="home-btn home-btn-student" onclick="window.location.href='student-panel.html'"><i class="fas fa-user-graduate"></i> 🔐 Student Access</button>
+            <div class="home-subtext"><i class="fas fa-info-circle"></i> Code हालेंर Content हेर्नुहोस्</div>
+            <div class="home-code-hidden"><i class="fas fa-lock"></i><span class="hidden-text">••••••••</span><small style="display:block;margin-top:4px;font-size:.7rem;color:#6B6B85;"><i class="fas fa-user-shield"></i> Code सरले व्यक्तिगत रूपमा दिनुहुनेछ</small></div>
+            <div class="divider"></div>
+            <a href="admin-panel/index.html" class="home-btn home-btn-admin"><i class="fas fa-user-cog"></i> 👨‍💼 Admin Panel</a>
+            <div class="home-subtext"><i class="fas fa-lock"></i> Sir ले Login गरेर Manage</div>
+            <div class="divider"></div>
+            <div class="home-footer"><i class="fas fa-code"></i> Developed by <strong>Raju Mahato</strong> <span class="heart">❤️</span><br><small>© 2026 राजन बानिया सर | All Rights Reserved</small></div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,466 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - राजन बानिया सर</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        .ps{position:fixed;top:0;left:0;width:100%;height:100%;background:#0F0F1A;display:flex;align-items:center;justify-content:center;z-index:9999}
+        .ps.hidden{display:none}
+        .pb{background:#232342;padding:40px;border-radius:20px;max-width:400px;width:90%;border:1px solid rgba(212,168,83,0.2);text-align:center}
+        .pb i{font-size:3rem;color:#D4A853;margin-bottom:15px}
+        .pb h2{font-size:1.5rem;color:#fff;margin-bottom:8px}
+        .pb p{color:#A0A0B8;font-size:.9rem;margin-bottom:20px}
+        .pb input{width:100%;padding:14px 16px;background:rgba(255,255,255,0.05);border:2px solid rgba(212,168,83,0.2);border-radius:10px;color:#fff;font-size:1rem;margin-bottom:15px}
+        .pb input:focus{outline:none;border-color:#D4A853}
+        .pb .bu{width:100%;padding:14px;background:linear-gradient(135deg,#D4A853,#B8943F);border:none;border-radius:10px;color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
+        .pb .bu:hover{transform:scale(1.02);box-shadow:0 0 30px rgba(212,168,83,0.3)}
+        .pb .em{color:#F43F5E;font-size:.85rem;margin-top:10px;display:none}
+        .pb .em.show{display:block}
+    </style>
+</head>
+<body>
+    <div class="ps" id="ps">
+        <div class="pb">
+            <i class="fas fa-lock"></i>
+            <h2>🔐 Admin Panel</h2>
+            <p>Enter admin password to access</p>
+            <input type="password" id="ap" placeholder="Enter password..." onkeydown="if(event.key==='Enter'){vp();}">
+            <button class="bu" onclick="vp()"><i class="fas fa-unlock"></i> Unlock Dashboard</button>
+            <div class="em" id="em"><i class="fas fa-exclamation-circle"></i> Invalid password!</div>
+        </div>
+    </div>
+
+    <div class="admin-container" id="ad" style="display:none;">
+        <aside class="admin-sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>राजन <span class="highlight">बानिया</span></span>
+                <small>Admin Panel</small>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard"><i class="fas fa-th-large"></i> Dashboard</a>
+                <a href="#" class="nav-item" data-page="access-code"><i class="fas fa-key"></i> 🔐 Access Code</a>
+                <a href="#" class="nav-item" data-page="notices"><i class="fas fa-bullhorn"></i> Notices</a>
+                <a href="#" class="nav-item" data-page="classes"><i class="fas fa-video"></i> Classes</a>
+                <a href="#" class="nav-item" data-page="syllabus"><i class="fas fa-book"></i> Syllabus</a>
+                <a href="#" class="nav-item" data-page="teacher"><i class="fas fa-chalkboard-teacher"></i> Teacher Info</a>
+                <a href="#" class="nav-item" data-page="settings"><i class="fas fa-cog"></i> Settings</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="admin-info">
+                    <i class="fas fa-user-circle"></i>
+                    <div><strong>राजन बानिया सर</strong><small>Teacher</small></div>
+                </div>
+                <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-header">
+                <h1 id="pt"><i class="fas fa-th-large"></i> Dashboard</h1>
+                <div class="header-actions">
+                    <span class="header-date" id="cd"></span>
+                    <button class="btn-preview" onclick="window.open('../index.html','_blank')"><i class="fas fa-external-link-alt"></i> Home</button>
+                </div>
+            </header>
+
+            <!-- Dashboard -->
+            <section id="dashboard-page" class="admin-page active">
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-info"><h3>Students</h3><p>500+</p></div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-video"></i></div><div class="stat-info"><h3>Classes</h3><p id="cc">0</p></div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-file-alt"></i></div><div class="stat-info"><h3>Notices</h3><p id="nc">0</p></div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-code"></i></div><div class="stat-info"><h3>Developer</h3><p>Raju Mahato</p></div></div>
+                </div>
+                <div class="admin-grid-2">
+                    <div class="admin-card">
+                        <h3><i class="fas fa-key"></i> 🔐 Access Code</h3>
+                        <div class="code-box">
+                            <span id="acd">RBN-2026-001</span>
+                            <button onclick="rc()" class="btn-regenerate"><i class="fas fa-sync-alt"></i> Regenerate</button>
+                        </div>
+                        <p class="help-text">📤 Share this code with students privately</p>
+                    </div>
+                    <div class="admin-card">
+                        <h3><i class="fas fa-bullhorn"></i> Quick Notice</h3>
+                        <textarea id="qn" placeholder="Write a quick notice..." rows="3"></textarea>
+                        <button onclick="pqn()" class="btn-post"><i class="fas fa-paper-plane"></i> Post Notice</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Access Code -->
+            <section id="access-code-page" class="admin-page">
+                <div class="admin-card">
+                    <h3><i class="fas fa-key"></i> 🔐 Manage Access Code</h3>
+                    <div class="code-manager">
+                        <div class="code-input-group">
+                            <label>📌 Current Code</label>
+                            <div class="code-display-large">
+                                <span id="ccd">RBN-2026-001</span>
+                                <button onclick="cp()" class="btn-copy"><i class="fas fa-copy"></i> Copy</button>
+                            </div>
+                        </div>
+                        <div class="code-input-group">
+                            <label>✏️ Generate New Code</label>
+                            <div class="code-generate-row">
+                                <input type="text" id="nci" value="RBN-2026-001">
+                                <button onclick="uc()" class="btn-update"><i class="fas fa-check"></i> Update</button>
+                                <button onclick="grc()" class="btn-random"><i class="fas fa-random"></i> Random</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notices -->
+            <section id="notices-page" class="admin-page">
+                <div class="admin-card">
+                    <h3><i class="fas fa-plus-circle"></i> Create Notice</h3>
+                    <form id="nf">
+                        <div class="form-group"><label>Notice Title</label><input type="text" id="nt" placeholder="Enter notice title..." required></div>
+                        <div class="form-group"><label>Notice Content</label><textarea id="nc2" rows="4" placeholder="Write notice content..." required></textarea></div>
+                        <button type="submit" class="btn-submit"><i class="fas fa-save"></i> Publish Notice</button>
+                    </form>
+                </div>
+                <div class="admin-card">
+                    <h3><i class="fas fa-list"></i> All Notices</h3>
+                    <div id="nl"><p class="empty-text">No notices published yet.</p></div>
+                </div>
+            </section>
+
+            <!-- Classes -->
+            <section id="classes-page" class="admin-page">
+                <div class="admin-card">
+                    <h3><i class="fas fa-video"></i> Manage Classes</h3>
+                    <div class="class-manager">
+                        <div class="form-group"><label>Zoom Meeting Link</label><input type="url" id="zl" value="https://zoom.us/j/123456789"></div>
+                        <div class="form-group"><label>YouTube Playlist Link</label><input type="url" id="yl" value="https://youtube.com/rajanbaniya"></div>
+                        <button onclick="ucl()" class="btn-submit"><i class="fas fa-save"></i> Update Links</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Syllabus -->
+            <section id="syllabus-page" class="admin-page">
+                <div class="admin-card">
+                    <h3><i class="fas fa-plus-circle"></i> Add Syllabus Item</h3>
+                    <form id="sf">
+                        <div class="form-group"><label>Module Name</label><input type="text" id="sn" placeholder="Enter module name..." required></div>
+                        <div class="form-group"><label>Status</label><select id="ss"><option value="completed">Completed</option><option value="pending" selected>Pending</option></select></div>
+                        <button type="submit" class="btn-submit"><i class="fas fa-plus"></i> Add Module</button>
+                    </form>
+                </div>
+                <div class="admin-card">
+                    <h3><i class="fas fa-list"></i> Syllabus List</h3>
+                    <div id="sl"><p class="empty-text">No syllabus items added yet.</p></div>
+                </div>
+            </section>
+
+            <!-- Teacher -->
+            <section id="teacher-page" class="admin-page">
+                <div class="admin-card">
+                    <h3><i class="fas fa-chalkboard-teacher"></i> Teacher Information</h3>
+                    <div class="teacher-form">
+                        <div class="form-group"><label>Teacher Name</label><input type="text" id="tn" value="राजन बानिया सर"></div>
+                        <div class="form-group"><label>Experience (Years)</label><input type="number" id="te" value="10"></div>
+                        <div class="form-group"><label>About Teacher</label><textarea id="ta" rows="4">राजन बानिया सर are a passionate educator with over 10 years of experience.</textarea></div>
+                        <button onclick="uti()" class="btn-submit"><i class="fas fa-save"></i> Update Info</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings -->
+            <section id="settings-page" class="admin-page">
+                <div class="admin-card">
+                    <h3><i class="fas fa-cog"></i> App Settings</h3>
+                    <div class="settings-group">
+                        <div class="setting-item"><label>App Name</label><input type="text" id="an" value="राजन बानिया सर Online Class"></div>
+                        <div class="setting-item"><label>Developer Name</label><input type="text" id="dn" value="Raju Mahato"></div>
+                        <div class="setting-item"><label>Market Value</label><input type="text" id="mv" value="₹5,00,000+"></div>
+                        <button onclick="us()" class="btn-submit"><i class="fas fa-save"></i> Save Settings</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+    // ===== PASSWORD =====
+    const P = 'rajan123';
+    
+    function vp() {
+        var i = document.getElementById('ap');
+        var e = document.getElementById('em');
+        if (i.value.trim() === P) {
+            document.getElementById('ps').classList.add('hidden');
+            document.getElementById('ad').style.display = 'flex';
+            e.classList.remove('show');
+            if (typeof loadData === 'function') loadData();
+        } else {
+            e.classList.add('show');
+            i.value = '';
+            i.focus();
+            i.style.borderColor = '#F43F5E';
+            setTimeout(function() { i.style.borderColor = ''; }, 1500);
+        }
+    }
+    
+    function logout() {
+        document.getElementById('ps').classList.remove('hidden');
+        document.getElementById('ad').style.display = 'none';
+        document.getElementById('ap').value = '';
+        document.getElementById('ap').focus();
+    }
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('ap').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') vp();
+        });
+        
+        var d = document.getElementById('cd');
+        if (d) {
+            var n = new Date();
+            d.textContent = n.toLocaleDateString('en-US', {
+                weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+            });
+        }
+        
+        document.querySelectorAll('.sidebar-nav .nav-item').forEach(function(i) {
+            i.addEventListener('click', function(e) {
+                e.preventDefault();
+                var p = this.dataset.page;
+                document.querySelectorAll('.sidebar-nav .nav-item').forEach(function(x) {
+                    x.classList.remove('active');
+                });
+                this.classList.add('active');
+                document.querySelectorAll('.admin-page').forEach(function(x) {
+                    x.classList.remove('active');
+                });
+                var t = document.getElementById(p + '-page');
+                if (t) t.classList.add('active');
+                var ts = {
+                    dashboard: 'Dashboard',
+                    'access-code': '🔐 Access Code',
+                    notices: 'Notices',
+                    classes: 'Classes',
+                    syllabus: 'Syllabus',
+                    teacher: 'Teacher Info',
+                    settings: 'Settings'
+                };
+                var ic = {
+                    dashboard: 'fa-th-large',
+                    'access-code': 'fa-key',
+                    notices: 'fa-bullhorn',
+                    classes: 'fa-video',
+                    syllabus: 'fa-book',
+                    teacher: 'fa-chalkboard-teacher',
+                    settings: 'fa-cog'
+                };
+                var pe = document.getElementById('pt');
+                if (pe && ts[p]) {
+                    pe.innerHTML = '<i class="fas ' + (ic[p] || 'fa-cog') + '"></i> ' + ts[p];
+                }
+            });
+        });
+        
+        document.getElementById('nf').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var t = document.getElementById('nt').value.trim();
+            var c = document.getElementById('nc2').value.trim();
+            if (!t || !c) { sn('❌ Fill all fields', 'error'); return; }
+            var ns = JSON.parse(localStorage.getItem('rajanBaniyaNotices') || '[]');
+            ns.unshift({ id: Date.now(), title: t, content: c, date: new Date().toISOString().split('T')[0] });
+            localStorage.setItem('rajanBaniyaNotices', JSON.stringify(ns));
+            document.getElementById('nt').value = '';
+            document.getElementById('nc2').value = '';
+            rn(ns);
+            sn('✅ Notice published!', 'success');
+        });
+        
+        document.getElementById('sf').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var n = document.getElementById('sn').value.trim();
+            var s = document.getElementById('ss').value;
+            if (!n) { sn('❌ Enter module name', 'error'); return; }
+            var sy = JSON.parse(localStorage.getItem('rajanBaniyaSyllabus') || '[]');
+            sy.push({ id: Date.now(), name: n, status: s });
+            localStorage.setItem('rajanBaniyaSyllabus', JSON.stringify(sy));
+            document.getElementById('sn').value = '';
+            rs(sy);
+            sn('✅ Module added!', 'success');
+        });
+        
+        loadData();
+    });
+    
+    function loadData() {
+        var c = localStorage.getItem('rajanBaniyaAdminCode');
+        if (c) {
+            document.getElementById('acd').textContent = c;
+            document.getElementById('ccd').textContent = c;
+            document.getElementById('nci').value = c;
+        }
+        var ns = JSON.parse(localStorage.getItem('rajanBaniyaNotices') || '[]');
+        if (ns.length > 0) { rn(ns); document.getElementById('nc').textContent = ns.length; }
+        var sy = JSON.parse(localStorage.getItem('rajanBaniyaSyllabus') || '[]');
+        if (sy.length > 0) { rs(sy); }
+        var t = JSON.parse(localStorage.getItem('rajanBaniyaTeacher') || '{}');
+        if (t.name) {
+            document.getElementById('tn').value = t.name || 'राजन बानिया सर';
+            document.getElementById('te').value = t.experience || 10;
+            document.getElementById('ta').value = t.about || '';
+        }
+        var se = JSON.parse(localStorage.getItem('rajanBaniyaSettings') || '{}');
+        if (se.appName) {
+            document.getElementById('an').value = se.appName || 'राजन बानिया सर Online Class';
+            document.getElementById('dn').value = se.devName || 'Raju Mahato';
+            document.getElementById('mv').value = se.marketValue || '₹5,00,000+';
+        }
+        var l = JSON.parse(localStorage.getItem('rajanBaniyaLinks') || '{}');
+        if (l.zoom) document.getElementById('zl').value = l.zoom;
+        if (l.youtube) document.getElementById('yl').value = l.youtube;
+    }
+    
+    function rc() {
+        var p = 'RBN';
+        var y = new Date().getFullYear();
+        var r = Math.floor(1000 + Math.random() * 9000);
+        var c = p + '-' + y + '-' + r;
+        localStorage.setItem('rajanBaniyaAdminCode', c);
+        localStorage.setItem('rajanBaniyaAccessCode', c);
+        document.getElementById('acd').textContent = c;
+        document.getElementById('ccd').textContent = c;
+        document.getElementById('nci').value = c;
+        sn('✅ New code: ' + c, 'success');
+    }
+    
+    function uc() {
+        var i = document.getElementById('nci');
+        var c = i.value.trim().toUpperCase();
+        if (c.length < 6) { sn('❌ Min 6 chars', 'error'); return; }
+        localStorage.setItem('rajanBaniyaAdminCode', c);
+        localStorage.setItem('rajanBaniyaAccessCode', c);
+        document.getElementById('acd').textContent = c;
+        document.getElementById('ccd').textContent = c;
+        sn('✅ Code updated: ' + c, 'success');
+    }
+    
+    function grc() {
+        var p = 'RBN';
+        var y = new Date().getFullYear();
+        var r = Math.floor(1000 + Math.random() * 9000);
+        document.getElementById('nci').value = p + '-' + y + '-' + r;
+    }
+    
+    function cp() {
+        var c = document.getElementById('ccd').textContent;
+        navigator.clipboard.writeText(c).then(function() {
+            sn('📋 Copied!', 'success');
+        }).catch(function() {
+            var t = document.createElement('textarea');
+            t.value = c;
+            document.body.appendChild(t);
+            t.select();
+            document.execCommand('copy');
+            document.body.removeChild(t);
+            sn('📋 Copied!', 'success');
+        });
+    }
+    
+    function rn(ns) {
+        var c = document.getElementById('nl');
+        if (!c) return;
+        if (ns.length === 0) { c.innerHTML = '<p class="empty-text">No notices yet.</p>'; return; }
+        c.innerHTML = ns.map(function(n) {
+            return '<div class="notice-item"><div class="notice-title">' + n.title + '</div><div class="notice-content">' + n.content + '</div><div class="notice-date"><i class="far fa-calendar-alt"></i> ' + n.date + '</div></div>';
+        }).join('');
+    }
+    
+    function pqn() {
+        var t = document.getElementById('qn');
+        var c = t.value.trim();
+        if (!c) { sn('❌ Write something', 'error'); return; }
+        var ns = JSON.parse(localStorage.getItem('rajanBaniyaNotices') || '[]');
+        ns.unshift({ id: Date.now(), title: 'Quick Notice', content: c, date: new Date().toISOString().split('T')[0] });
+        localStorage.setItem('rajanBaniyaNotices', JSON.stringify(ns));
+        t.value = '';
+        rn(ns);
+        document.getElementById('nc').textContent = ns.length;
+        sn('✅ Posted!', 'success');
+    }
+    
+    function rs(sy) {
+        var c = document.getElementById('sl');
+        if (!c) return;
+        if (sy.length === 0) { c.innerHTML = '<p class="empty-text">No items yet.</p>'; return; }
+        c.innerHTML = sy.map(function(i) {
+            var col = i.status === 'completed' ? '#10B981' : '#F59E0B';
+            var bg = i.status === 'completed' ? 'rgba(16,185,129,0.2)' : 'rgba(245,158,11,0.2)';
+            return '<div class="notice-item" style="display:flex;justify-content:space-between;align-items:center;"><div><div class="notice-title">' + i.name + '</div><span style="font-size:.8rem;padding:2px 12px;border-radius:50px;background:' + bg + ';color:' + col + ';">' + i.status.charAt(0).toUpperCase() + i.status.slice(1) + '</span></div><button onclick="ds(' + i.id + ')" style="background:none;border:none;color:var(--text-muted);cursor:pointer;"><i class="fas fa-trash"></i></button></div>';
+        }).join('');
+    }
+    
+    function ds(id) {
+        var sy = JSON.parse(localStorage.getItem('rajanBaniyaSyllabus') || '[]');
+        sy = sy.filter(function(i) { return i.id !== id; });
+        localStorage.setItem('rajanBaniyaSyllabus', JSON.stringify(sy));
+        rs(sy);
+        sn('🗑️ Deleted', 'info');
+    }
+    
+    function ucl() {
+        var z = document.getElementById('zl').value.trim();
+        var y = document.getElementById('yl').value.trim();
+        localStorage.setItem('rajanBaniyaLinks', JSON.stringify({ zoom: z, youtube: y }));
+        localStorage.setItem('rajanBaniyaZoomLink', z);
+        localStorage.setItem('rajanBaniyaYoutubeLink', y);
+        sn('✅ Links updated!', 'success');
+    }
+    
+    function uti() {
+        var n = document.getElementById('tn').value.trim();
+        var e = document.getElementById('te').value.trim();
+        var a = document.getElementById('ta').value.trim();
+        localStorage.setItem('rajanBaniyaTeacher', JSON.stringify({ name: n, experience: e, about: a }));
+        localStorage.setItem('rajanBaniyaTeacherName', n);
+        localStorage.setItem('rajanBaniyaTeacherExperience', e);
+        localStorage.setItem('rajanBaniyaTeacherAbout', a);
+        sn('✅ Teacher info updated!', 'success');
+    }
+    
+    function us() {
+        var a = document.getElementById('an').value.trim();
+        var d = document.getElementById('dn').value.trim();
+        var m = document.getElementById('mv').value.trim();
+        localStorage.setItem('rajanBaniyaSettings', JSON.stringify({ appName: a, devName: d, marketValue: m }));
+        localStorage.setItem('rajanBaniyaDevName', d);
+        localStorage.setItem('rajanBaniyaMarketValue', m);
+        sn('✅ Settings saved!', 'success');
+    }
+    
+    function sn(m, t) {
+        t = t || 'info';
+        var c = { success: '#10B981', error: '#F43F5E', info: '#D4A853' };
+        var n = document.createElement('div');
+        n.style.cssText = 'position:fixed;bottom:30px;right:30px;padding:14px 22px;border-radius:10px;font-weight:600;z-index:9999;box-shadow:0 25px 50px -12px rgba(0,0,0,0.5);animation:slideUp 0.4s ease;max-width:350px;background:' + (c[t] || c.info) + ';color:white;';
+        n.textContent = m;
+        document.body.appendChild(n);
+        setTimeout(function() {
+            n.style.opacity = '0';
+            n.style.transform = 'translateY(20px)';
+            n.style.transition = 'all .4s ease';
+            setTimeout(function() { if (n.parentNode) n.remove(); }, 400);
+        }, 3000);
+    }
+    
+    var st = document.createElement('style');
+    st.textContent = '@keyframes slideUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}';
+    document.head.appendChild(st);
+    </script>
+</body>
+</html>
